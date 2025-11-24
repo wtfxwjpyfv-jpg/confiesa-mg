@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Anónimo de Bullying</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4a67ff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3a52d1;
+        }
+        .mensaje {
+            margin-top: 15px;
+            padding: 10px;
+            background: #d3ffd6;
+            border-left: 4px solid #33a146;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Reporte Anónimo de Bullying</h2>
+
+    <label>Tipo de incidente:</label>
+    <select id="tipo">
+        <option value="Físico">Físico</option>
+        <option value="Verbal">Verbal</option>
+        <option value="Ciberacoso">Ciberacoso</option>
+        <option value="Exclusión social">Exclusión social</option>
+        <option value="Otro">Otro</option>
+    </select>
+
+    <label>Describe lo que ocurrió:</label>
+    <textarea id="descripcion" rows="5" placeholder="Escribe aquí de forma anónima..."></textarea>
+
+    <button onclick="guardarReporte()">Enviar Reporte</button>
+
+    <div class="mensaje" id="mensaje">¡Tu reporte ha sido enviado de forma anónima!</div>
+</div>
+
+<script>
+    function guardarReporte() {
+        const tipo = document.getElementById("tipo").value;
+        const descripcion = document.getElementById("descripcion").value.trim();
+
+        if (descripcion === "") {
+            alert("Por favor escribe una descripción.");
+            return;
+        }
+
+        const reporte = {
+            tipo: tipo,
+            descripcion: descripcion,
+            fecha: new Date().toLocaleString()
+        };
+
+        let lista = JSON.parse(localStorage.getItem("reportesBullying")) || [];
+        lista.push(reporte);
+        localStorage.setItem("reportesBullying", JSON.stringify(lista));
+
+        document.getElementById("mensaje").style.display = "block";
+        document.getElementById("descripcion").value = "";
+    }
+</script>
+
+</body>
+</html>
+	
